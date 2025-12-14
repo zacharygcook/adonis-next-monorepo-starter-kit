@@ -1,0 +1,24 @@
+{
+  "name": "starter-monorepo",
+  "private": true,
+  "packageManager": "yarn@4.4.0",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "lint:fix": "turbo lint -- --fix",
+    "clean": "turbo clean && rm -rf node_modules",
+    "db:migrate": "yarn workspace @starter/backend node ace migration:run",
+    "db:rollback": "yarn workspace @starter/backend node ace migration:rollback",
+    "db:seed": "yarn workspace @starter/backend node ace db:seed",
+    "queue:listen": "yarn workspace @starter/backend node ace queue:listen"
+  },
+  "devDependencies": {
+    "turbo": "^2"
+  }
+}
